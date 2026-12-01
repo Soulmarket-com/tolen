@@ -78,6 +78,11 @@
 }
 
 @layer base {
+  /* Enlaces internos (#seccion): desplazamiento suave y sin quedar bajo el menú fijo (~80px) */
+  html { scroll-padding-top: 6rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
   body { @apply bg-crema text-texto font-sans leading-relaxed; }
   h1, h2, h3, blockquote { @apply font-titulo text-tinta; }
   :focus-visible { outline: 2px solid var(--color-verde-oscuro); outline-offset: 2px; }

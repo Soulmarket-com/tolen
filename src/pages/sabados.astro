@@ -48,11 +48,14 @@ const experiencias = [
       <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {
           experiencias.map((e) => (
-            <article class="overflow-hidden rounded-2xl border border-base-300 bg-crema">
+            <article class="flex flex-col overflow-hidden rounded-2xl border border-base-300 bg-crema">
               <Foto nombre={e.foto} alt={e.titulo} class="aspect-[417/290] w-full" />
-              <div class="space-y-2 p-6">
+              <div class="flex flex-1 flex-col gap-2 p-6">
                 <h3 class="text-2xl">{e.titulo}</h3>
                 <p class="text-sm">{e.texto}</p>
+                <div class="mt-auto pt-4">
+                  <Boton href={whatsappLink(`Hola, quiero más información de la actividad «${e.titulo}».`)} whatsapp>Reservar</Boton>
+                </div>
               </div>
             </article>
           ))
