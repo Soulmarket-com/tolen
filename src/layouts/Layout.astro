@@ -117,7 +117,15 @@ const hola = whatsappLink('Hola, me gustaría saber más sobre Tolén.');
         </div>
         <div><Boton href={hola} variante="claro" whatsapp>Abrir WhatsApp</Boton></div>
       </div>
-      <div class="mx-auto max-w-6xl border-t border-crema/15 px-6 py-6 text-sm text-crema/60">© {new Date().getFullYear()} Tolén · Hecho con cuidado en Gijón</div>
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 border-t border-crema/15 px-6 py-6 text-sm text-crema/60 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Tolén · Hecho con cuidado en Gijón</p>
+        <p>
+          Desarrollado por{' '}
+          <a href="https://soulmarket.es/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-medium text-crema hover:underline">
+            <img src={url('/soulmarket.svg')} alt="" width="16" height="16" />Soulmarket
+          </a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>
