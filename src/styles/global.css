@@ -32,16 +32,23 @@
   --color-acento: var(--acento, var(--color-naranja));
   /* Fondo suave: "los fondos utilizan tonos suaves y claros" */
   --color-sobre-acento: var(--sobre-acento, var(--color-tinta));
+  --color-acento-fondo: var(--acento-fondo, var(--color-naranja));
+  --color-acento-texto: var(--acento-texto, #b8501f);
   --color-acento-suave: color-mix(in oklab, var(--acento, var(--color-naranja)) 22%, var(--color-crema));
 }
 
 /* Acentos por propuesta: poner la clase en <body> de cada página */
-/* --sobre-acento: color de texto legible sobre fondo bg-acento (13 · Accesibilidad: contraste) */
-.acento-inicio { --acento: var(--color-naranja); --sobre-acento: var(--color-tinta); }
-.acento-psicomotricidad { --acento: var(--color-verde); --sobre-acento: var(--color-crema); }
-.acento-jugar-y-crear { --acento: var(--color-coral); --sobre-acento: var(--color-tinta); }
-.acento-sabados { --acento: var(--color-mostaza); --sobre-acento: var(--color-tinta); }
-.acento-cumpleanos { --acento: var(--color-petroleo); --sobre-acento: var(--color-crema); }
+/* Por página (13 · Accesibilidad: contraste mínimo 4.5:1 en texto):
+   --acento        color vivo, solo para detalles (trazos, puntos, fondos suaves)
+   --acento-fondo  fondo de bandas y tarjetas de color
+   --sobre-acento  texto encima de --acento-fondo
+   --acento-texto  texto pequeño en color de acento sobre crema
+   Los tonos oscuros salen de la guía de estilos. */
+.acento-inicio { --acento: var(--color-naranja); --acento-fondo: var(--color-naranja); --sobre-acento: var(--color-tinta); --acento-texto: #b8501f; }
+.acento-psicomotricidad { --acento: var(--color-verde); --acento-fondo: #1b7452; --sobre-acento: var(--color-crema); --acento-texto: #1b7452; }
+.acento-jugar-y-crear { --acento: var(--color-coral); --acento-fondo: var(--color-coral); --sobre-acento: var(--color-tinta); --acento-texto: #b5443a; }
+.acento-sabados { --acento: var(--color-mostaza); --acento-fondo: var(--color-mostaza); --sobre-acento: var(--color-tinta); --acento-texto: #8a6212; }
+.acento-cumpleanos { --acento: var(--color-petroleo); --acento-fondo: #2f6970; --sobre-acento: var(--color-crema); --acento-texto: #2f6970; }
 
 /* Tema daisyUI con los colores de marca.
    07 · Superficies: botones/etiquetas muy redondeados, tarjetas moderadas, sombras mínimas. */

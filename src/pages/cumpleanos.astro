@@ -78,16 +78,16 @@ const preguntas = [
       <div class="mt-12 grid gap-6 md:grid-cols-2">
         {
           opciones.map((o) => (
-            <article class:list={['flex flex-col gap-5 rounded-2xl p-8', o.destacada ? 'bg-acento text-crema' : 'border border-base-300 bg-crema']}>
+            <article class:list={['flex flex-col gap-5 rounded-2xl p-8', o.destacada ? 'bg-acento-fondo text-sobre-acento' : 'border border-base-300 bg-crema']}>
               <div class="flex items-start justify-between gap-4">
                 <div>
-                  <h3 class:list={['text-3xl', o.destacada && '!text-crema']}>{o.nombre}</h3>
+                  <h3 class:list={['text-3xl', o.destacada && '!text-sobre-acento']}>{o.nombre}</h3>
                   <p class="mt-1 text-xs uppercase tracking-[0.14em]">{o.datos}</p>
                 </div>
                 {o.destacada && <span class="rounded-full bg-mostaza px-3 py-1 text-xs font-semibold text-tinta">Más completo</span>}
               </div>
-              <p class="flex items-baseline gap-2"><span class="text-sm">desde</span><span class:list={['font-titulo text-5xl', o.destacada ? 'text-crema' : 'text-verde-oscuro']}>{o.precio}</span></p>
-              <p class:list={['font-medium', o.destacada ? 'text-crema' : 'text-tinta']}>{o.lema}</p>
+              <p class="flex items-baseline gap-2"><span class="text-sm">desde</span><span class:list={['font-titulo text-5xl', o.destacada ? 'text-sobre-acento' : 'text-verde-oscuro']}>{o.precio}</span></p>
+              <p class:list={['font-medium', o.destacada ? 'text-sobre-acento' : 'text-tinta']}>{o.lema}</p>
               {o.texto.map((t) => <p class="text-sm">{t}</p>)}
               <div class:list={['border-t pt-5', o.destacada ? 'border-crema/25' : 'border-base-300']}>
                 <p class="text-xs uppercase tracking-[0.14em]">Incluye</p>

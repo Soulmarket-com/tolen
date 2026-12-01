@@ -17,7 +17,7 @@ const propuestas = [
     boton: 'Conocer Psicomotricidad',
     href: url('/psicomotricidad/'),
     foto: 'inicio-psicomotricidad',
-    color: 'bg-verde',
+    color: 'bg-[#1b7452] text-crema',
   },
   {
     titulo: 'Jugar y crear',
@@ -27,7 +27,7 @@ const propuestas = [
     boton: 'Descubrir Jugar y Crear',
     href: url('/jugar-y-crear/'),
     foto: 'inicio-jugar-y-crear',
-    color: 'bg-coral',
+    color: 'bg-coral text-tinta',
   },
   {
     titulo: 'Sábados en Tolén',
@@ -40,7 +40,7 @@ const propuestas = [
     boton: 'Ver próximos sábados',
     href: url('/sabados/'),
     foto: 'inicio-sabados',
-    color: 'bg-mostaza',
+    color: 'bg-mostaza text-tinta',
   },
   {
     titulo: 'Cumpleaños',
@@ -53,7 +53,7 @@ const propuestas = [
     boton: 'Descubrir los cumpleaños',
     href: url('/cumpleanos/'),
     foto: 'inicio-cumpleanos',
-    color: 'bg-petroleo',
+    color: 'bg-[#2f6970] text-crema',
   },
 ];
 ---
@@ -114,7 +114,7 @@ const propuestas = [
               {p.texto.map((t) => <p class="text-sm">{t}</p>)}
               <a href={p.href} class="mt-auto flex items-center justify-between pt-3 text-sm font-semibold text-tinta">
                 {p.boton}
-                <span class:list={['grid size-9 place-items-center rounded-full text-crema', p.color]} aria-hidden="true">↗</span>
+                <span class:list={['grid size-9 place-items-center rounded-full', p.color]} aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
