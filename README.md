@@ -1,6 +1,6 @@
 # Web Tolén — Gijón
 
-Sitio estático (Astro) publicado en GitHub Pages.
+Sitio estático (Astro) publicado en GitHub Pages: https://soulmarket-com.github.io/tolen/ (dominio final: https://tolen.es, ver pendiente abajo).
 
 ## Estructura
 
@@ -55,7 +55,54 @@ Mientras falte una, la web muestra un bloque de color en su lugar.
 - `sabados-preparamos.jpg`
 - `sabados-psico-en-familia.jpg`
 
+## App instalable (PWA)
+
+- **Android (Chrome):** menú ⋮ → *Instalar aplicación* (o el aviso que aparece solo).
+- **iPhone (Safari):** botón Compartir → *Añadir a pantalla de inicio*.
+
+Piezas: `public/manifest.webmanifest`, iconos `public/icon-*.png` y `apple-touch-icon.png`,
+y `public/sw.js` (guarda las páginas para abrir sin conexión; solo se activa en producción).
+Si un cambio no aparece en la app instalada, subir `VERSION` en `public/sw.js`.
+
+## Pendiente: dominio tolen.es (al terminar la web)
+
+Estado actual del dominio (comprobado el 01/12/2026): DNS en **Arsys** (`dns17/dns18.servidoresdns.net`),
+web apuntando a `217.76.132.33` y correo en `mx.serviciodecorreo.es`.
+
+Hacer en este orden:
+
+1. **Arsys → Dominios → tolen.es → DNS**
+   - Borrar los registros `A` de `@` y de `www` que apuntan a `217.76.132.33`.
+   - Añadir:
+
+     | Tipo  | Nombre | Valor                      |
+     |-------|--------|----------------------------|
+     | A     | @      | `185.199.108.153`          |
+     | A     | @      | `185.199.109.153`          |
+     | A     | @      | `185.199.110.153`          |
+     | A     | @      | `185.199.111.153`          |
+     | AAAA  | @      | `2606:50c0:8000::153`      |
+     | AAAA  | @      | `2606:50c0:8001::153`      |
+     | AAAA  | @      | `2606:50c0:8002::153`      |
+     | AAAA  | @      | `2606:50c0:8003::153`      |
+     | CNAME | www    | `soulmarket-com.github.io` |
+
+   - **No tocar** el registro `MX` ni otros del correo.
+   - Comprobar la propagación: `dig +short tolen.es` debe devolver las cuatro IP `185.199.x.153`.
+
+2. **Recomendado:** verificar el dominio en GitHub → organización Soulmarket-com → Settings → Pages →
+   *Add a domain*. Pide un registro `TXT` extra en Arsys. Impide que otra cuenta use `tolen.es` en GitHub.
+
+3. **GitHub → repo → Settings → Pages → Custom domain:** `tolen.es` → Save.
+   Cuando GitHub emita el certificado, marcar **Enforce HTTPS**.
+   Con despliegue por Actions no hace falta archivo `CNAME`.
+
+4. **Código** (solo después del paso 3, si no la web actual se queda sin estilos):
+   en `astro.config.mjs` poner `site: 'https://tolen.es'` y borrar `base: '/tolen'`; commit y push.
+   Canonical, Open Graph, sitemap y app se actualizan solos.
+
+Resultado: en la barra se ve solo `tolen.es`; `www.tolen.es` y `soulmarket-com.github.io/tolen/` redirigen a `tolen.es`.
+
 ## Puesta en marcha (una vez)
 
-1. GitHub → repo → Settings → Pages → Source: **GitHub Actions**.
-3. Dominio propio: en `astro.config.mjs` poner `site` con el dominio y quitar `base`; añadir `public/CNAME`.
+1. GitHub → repo → Settings → Pages → Source: **GitHub Actions** (ya hecho).

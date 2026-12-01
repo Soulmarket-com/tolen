@@ -2,15 +2,40 @@
 import '../styles/global.css';
 import Antetitulo from '../components/Antetitulo.astro';
 import Boton from '../components/Boton.astro';
-import { url, whatsappLink, INSTAGRAM_URL, INSTAGRAM_USUARIO, DIRECCION, MAPA_URL } from '../site.config';
+import { url, whatsappLink, INSTAGRAM_URL, INSTAGRAM_USUARIO, DIRECCION, MAPA_URL, WHATSAPP_NUMBER } from '../site.config';
 
 interface Props {
   title: string;
   description: string;
   acento: 'inicio' | 'psicomotricidad' | 'jugar-y-crear' | 'sabados' | 'cumpleanos';
+  /** Título al compartir el enlace (por defecto, el mismo que <title>) */
+  tituloCompartir?: string;
 }
 
-const { title, description, acento } = Astro.props;
+const { title, description, acento, tituloCompartir = title } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagenCompartir = new URL(url('/og-tolen.png'), Astro.site).href;
+// Datos de negocio local para buscadores (solo en la portada)
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'Tolén',
+  slogan: 'Moverse, jugar y crear. Y crecer a su manera.',
+  description: 'Espacio de movimiento, juego, expresión y creatividad para la infancia y sus familias: Psicomotricidad, Jugar y crear, Sábados en Tolén y cumpleaños.',
+  url: new URL(url('/'), Astro.site).href,
+  image: imagenCompartir,
+  logo: new URL(url('/icon-512.png'), Astro.site).href,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Calle de Corín Tellado 11, bajo izquierda',
+    addressLocality: 'Gijón',
+    addressRegion: 'Asturias',
+    addressCountry: 'ES',
+  },
+  areaServed: 'Gijón',
+  sameAs: [INSTAGRAM_URL],
+};
 
 const menu = [
   { id: 'inicio', texto: 'Inicio', href: url('/') },
@@ -26,10 +51,46 @@ const hola = whatsappLink('Hola, me gustaría saber más sobre Tolén.');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg?v=2')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png?v=2')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <meta name="theme-color" content="#24533D" />
+    <!-- iPhone: al añadirla a la pantalla de inicio se abre como app, con este nombre -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tolén" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonica} />
+    <link rel="sitemap" href={url('/sitemap.xml')} />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Al compartir el enlace (WhatsApp, Facebook, LinkedIn, Telegram, X…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tolén" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:title" content={tituloCompartir} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imagenCompartir} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de Tolén" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloCompartir} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imagenCompartir} />
+    {acento === 'inicio' && <script type="application/ld+json" set:html={JSON.stringify(negocio)} />}
+    {
+      /* Solo en producción: en desarrollo la caché del service worker escondería los cambios */
+      import.meta.env.PROD && (
+        <script is:inline define:vars={{ sw: url('/sw.js') }}>
+          if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(sw));
+        </script>
+      )
+    }
   </head>
   <body class={`acento-${acento}`}>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-crema focus:px-4 focus:py-2">Saltar al contenido</a>

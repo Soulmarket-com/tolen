@@ -2,8 +2,9 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages (proyecto): https://soulmarket-com.github.io/tolen/
-// Con dominio propio: poner site = 'https://dominio' y quitar base.
+// Ahora: GitHub Pages en https://soulmarket-com.github.io/tolen/
+// Al pasar a tolen.es (ver README → "Pendiente: dominio tolen.es"):
+//   site: 'https://tolen.es'  y borrar la línea base.
 export default defineConfig({
   site: 'https://soulmarket-com.github.io',
   base: '/tolen',
