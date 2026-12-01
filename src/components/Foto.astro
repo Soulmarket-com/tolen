@@ -1,0 +1,22 @@
+---
+import fs from 'node:fs';
+import { url } from '../site.config';
+
+interface Props {
+  /** Archivo en public/fotos/<nombre>.jpg */
+  nombre: string;
+  alt: string;
+  class?: string;
+}
+const { nombre, alt, class: clase = '' } = Astro.props;
+// Mientras no esté la foto exportada, se muestra un bloque de color con el mismo tamaño.
+const existe = fs.existsSync(`public/fotos/${nombre}.jpg`);
+---
+
+{
+  existe ? (
+    <img src={url(`/fotos/${nombre}.jpg`)} alt={alt} loading="lazy" decoding="async" class:list={['object-cover', clase]} />
+  ) : (
+    <div role="img" aria-label={alt} class:list={['bg-acento-suave', clase]} />
+  )
+}

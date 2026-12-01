@@ -1,2 +1,84 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Manual de estilo Tolén (doc/Tolen_Manual_Estilo_NUEVO.docx) */
+@theme {
+  /* 03 · Color: los cinco principales nacen del logotipo */
+  --color-naranja: #ff7748;
+  --color-mostaza: #ffb01b;
+  --color-verde: #1f936a;
+  --color-coral: #ff7066;
+  --color-petroleo: #2b838c;
+
+  /* Verde oscuro: botones, navegación, pies y textos de alta presencia.
+     El manual no da hex; tomado de la guía de estilos. */
+  --color-verde-oscuro: #24533d;
+  --color-tinta: #1f2a24;
+  --color-texto: #5a625b;
+  --color-crema: #fffcf6;
+
+  /* 04 · Tipografía */
+  --font-titulo: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+/* Acento de la página actual. "inline" para que se resuelva en cada elemento
+   y respete la clase .acento-* del <body>. */
+@theme inline {
+  --color-acento: var(--acento, var(--color-naranja));
+  /* Fondo suave: "los fondos utilizan tonos suaves y claros" */
+  --color-sobre-acento: var(--sobre-acento, var(--color-tinta));
+  --color-acento-suave: color-mix(in oklab, var(--acento, var(--color-naranja)) 22%, var(--color-crema));
+}
+
+/* Acentos por propuesta: poner la clase en <body> de cada página */
+/* --sobre-acento: color de texto legible sobre fondo bg-acento (13 · Accesibilidad: contraste) */
+.acento-inicio { --acento: var(--color-naranja); --sobre-acento: var(--color-tinta); }
+.acento-psicomotricidad { --acento: var(--color-verde); --sobre-acento: var(--color-crema); }
+.acento-jugar-y-crear { --acento: var(--color-coral); --sobre-acento: var(--color-tinta); }
+.acento-sabados { --acento: var(--color-mostaza); --sobre-acento: var(--color-tinta); }
+.acento-cumpleanos { --acento: var(--color-petroleo); --sobre-acento: var(--color-crema); }
+
+/* Tema daisyUI con los colores de marca.
+   07 · Superficies: botones/etiquetas muy redondeados, tarjetas moderadas, sombras mínimas. */
+@plugin "daisyui/theme" {
+  name: "tolen";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fffcf6;
+  --color-base-200: #f5f0e6;
+  --color-base-300: #d7cdbd;
+  --color-base-content: #1f2a24;
+  --color-primary: #24533d;
+  --color-primary-content: #fffcf6;
+  --color-secondary: #ff7748;
+  --color-secondary-content: #1f2a24;
+  --color-accent: #ffb01b;
+  --color-accent-content: #1f2a24;
+  --color-neutral: #1f2a24;
+  --color-neutral-content: #fffcf6;
+  --color-info: #2b838c;
+  --color-info-content: #fffcf6;
+  --color-success: #1f936a;
+  --color-success-content: #fffcf6;
+  --color-warning: #ffb01b;
+  --color-warning-content: #1f2a24;
+  --color-error: #ff7066;
+  --color-error-content: #1f2a24;
+  --radius-selector: 2rem;
+  --radius-field: 2rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@layer base {
+  body { @apply bg-crema text-texto font-sans leading-relaxed; }
+  h1, h2, h3, blockquote { @apply font-titulo text-tinta; }
+  :focus-visible { outline: 2px solid var(--color-verde-oscuro); outline-offset: 2px; }
+}

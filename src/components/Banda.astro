@@ -1,0 +1,17 @@
+---
+// Bloque de idea-fuerza: titular a la izquierda, texto a la derecha.
+interface Props {
+  titulo: string;
+  class?: string;
+}
+const { titulo, class: clase = 'bg-acento-suave' } = Astro.props;
+---
+
+<section class={clase}>
+  <div class="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[2fr_3fr] md:gap-16 md:py-24">
+    <h2 class="text-3xl leading-tight text-verde-oscuro md:text-4xl">{titulo}</h2>
+    <div class="space-y-4 text-lg">
+      <slot />
+    </div>
+  </div>
+</section>

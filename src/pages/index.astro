@@ -1,7 +1,154 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Antetitulo from '../components/Antetitulo.astro';
+import Boton from '../components/Boton.astro';
+import Foto from '../components/Foto.astro';
+import Banda from '../components/Banda.astro';
+import Pasos from '../components/Pasos.astro';
+import Llamada from '../components/Llamada.astro';
+import { url, whatsappLink } from '../site.config';
+
+const propuestas = [
+  {
+    titulo: 'Psicomotricidad',
+    etiqueta: 'Cuerpo · juego · expresión',
+    lema: 'Un lugar para jugar, moverse e imaginar.',
+    texto: ['Grupos estables de Práctica Psicomotriz Aucouturier.'],
+    boton: 'Conocer Psicomotricidad',
+    href: url('/psicomotricidad/'),
+    foto: 'inicio-psicomotricidad',
+    color: 'bg-verde',
+  },
+  {
+    titulo: 'Jugar y crear',
+    etiqueta: 'Materia · curiosidad · imaginación',
+    lema: 'Crear a su manera.',
+    texto: ['Pintura, barro, cajas, luz, papel y materiales abiertos. Propuestas para tocar, investigar, mezclar, probar, transformar y descubrir qué pasa cuando jugamos a crear.'],
+    boton: 'Descubrir Jugar y Crear',
+    href: url('/jugar-y-crear/'),
+    foto: 'inicio-jugar-y-crear',
+    color: 'bg-coral',
+  },
+  {
+    titulo: 'Sábados en Tolén',
+    etiqueta: 'Experiencias · juego · familias',
+    lema: 'Cada sábado puede pasar algo diferente.',
+    texto: [
+      'Psicomotricidad en familia, barro, cajas, luz y sombras, instalaciones, naturaleza… pequeñas experiencias Tolén para venir a jugar, crear y descubrir juntos.',
+      'Publicamos el calendario con antelación para que podáis elegir vuestra próxima experiencia.',
+    ],
+    boton: 'Ver próximos sábados',
+    href: url('/sabados/'),
+    foto: 'inicio-sabados',
+    color: 'bg-mostaza',
+  },
+  {
+    titulo: 'Cumpleaños',
+    etiqueta: 'Jugar · celebrar · compartir',
+    lema: 'Un cumpleaños para celebrar jugando.',
+    texto: [
+      'Dos o tres horas para moverse, construir, imaginar, crear y celebrar juntos. Sin animación estridente ni actividades encadenadas: un espacio preparado, una propuesta cuidada y tiempo para que el grupo disfrute el momento.',
+      'Con merienda y acompañamiento incluidos.',
+    ],
+    boton: 'Descubrir los cumpleaños',
+    href: url('/cumpleanos/'),
+    foto: 'inicio-cumpleanos',
+    color: 'bg-petroleo',
+  },
+];
 ---
 
-<Layout title="Tolén — Centro de Psicomotricidad">
-  <h1 class="text-3xl font-bold p-8">Tolén</h1>
+<Layout
+  title="Tolén · Movimiento, juego y creatividad en Viesques, Gijón"
+  description="Tolén es un espacio de movimiento, juego, expresión y creatividad para la infancia y sus familias, en Viesques, Gijón."
+  acento="inicio"
+>
+  <!-- Portada -->
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+    <div class="space-y-6">
+      <Antetitulo>Un lugar donde ser y hacer</Antetitulo>
+      <h1 class="text-5xl leading-[1.05] md:text-6xl">Moverse, jugar, crear. Y crecer a su manera.</h1>
+      <p class="text-lg">Tolén es un espacio de movimiento, juego, expresión y creatividad para la infancia y sus familias, en Viesques, Gijón.</p>
+      <p class="text-lg">Un lugar preparado para jugar de verdad. Para saltar, construir, destruir, esconderse, pintar, modelar, imaginar, encontrarse con otros… y volver.</p>
+      <div class="flex flex-wrap gap-3">
+        <Boton href="#mirada">Descubre Tolén</Boton>
+        <Boton href="#propuestas" variante="secundario">Ver propuestas</Boton>
+      </div>
+      <p class="text-sm">Grupos pequeños · Espacios cuidados · Acompañamiento cercano</p>
+    </div>
+    <div class="relative">
+      <Foto nombre="inicio-portada" alt="Dos niñas juegan sobre módulos blandos en la sala de Tolén" class="aspect-[688/650] w-full rounded-[2rem] rounded-tr-[8rem]" />
+      <div class="absolute -bottom-6 left-6 max-w-60 rounded-2xl bg-crema p-5 shadow-sm">
+        <p class="font-titulo text-lg leading-snug text-verde-oscuro">Aquí hay tiempo para jugar.</p>
+        <p class="mt-1 text-sm">Preparamos el espacio y acompañamos. Cada niño encuentra su manera de entrar.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="mirada">
+    <Banda titulo="Los adultos ponemos la estructura. Los niños ponen el juego.">
+      <p>Preparamos el espacio, los materiales, los tiempos y unos límites que dan seguridad. Después observamos, escuchamos y acompañamos.</p>
+      <p>No les decimos constantemente a qué jugar. Dejamos lugar para que aparezcan el deseo de moverse, la curiosidad, la imaginación, el encuentro con otros y sus propias historias.</p>
+      <ul class="flex flex-wrap gap-2 pt-2 text-sm">
+        {['Tiempo para jugar', 'Materiales para transformar', 'Adultos disponibles', 'Libertad con límites'].map((v) => <li class="rounded-full bg-crema px-4 py-2">{v}</li>)}
+      </ul>
+    </Banda>
+  </div>
+
+  <!-- Propuestas -->
+  <section id="propuestas" class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="max-w-3xl space-y-4">
+      <Antetitulo>Maneras de vivir Tolén</Antetitulo>
+      <h2 class="text-4xl leading-tight">Hay muchas maneras de jugar en Tolén.</h2>
+      <p class="text-lg">Puedes venir cada semana, descubrirnos un sábado, celebrar un cumpleaños o participar en una experiencia creadora. Distintas formas de encontrarnos con una misma manera de mirar y acompañar la infancia.</p>
+    </div>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        propuestas.map((p) => (
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-base-300 bg-white/60">
+            <Foto nombre={p.foto} alt={p.titulo} class="aspect-[16/7] w-full" />
+            <div class="flex flex-1 flex-col gap-3 p-7">
+              <p class="text-xs uppercase tracking-[0.14em]">{p.etiqueta}</p>
+              <h3 class="text-2xl">{p.titulo}</h3>
+              <p class="font-medium text-tinta">{p.lema}</p>
+              {p.texto.map((t) => <p class="text-sm">{t}</p>)}
+              <a href={p.href} class="mt-auto flex items-center justify-between pt-3 text-sm font-semibold text-tinta">
+                {p.boton}
+                <span class:list={['grid size-9 place-items-center rounded-full text-crema', p.color]} aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Así se vive -->
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 md:grid-cols-2 md:pb-28">
+    <Foto nombre="inicio-asi-se-vive" alt="Una niña construye con bloques de madera" class="aspect-[570/660] w-full rounded-[2rem] rounded-tr-[8rem]" />
+    <div class="space-y-5">
+      <Antetitulo>Así se vive Tolén</Antetitulo>
+      <h2 class="text-4xl leading-tight">Más que llenar su tiempo, queremos estar disponibles.</h2>
+      <p>Los niños y las niñas no necesitan que cada minuto esté dirigido. Necesitan adultos capaces de preparar, esperar, observar, escuchar y estar presentes.</p>
+      <Pasos
+        pasos={[
+          { titulo: 'Preparar', texto: 'Creamos espacios cuidados, materiales sugerentes, tiempos y límites que dan seguridad.' },
+          { titulo: 'Acompañar', texto: 'Estamos cerca. Observamos, escuchamos, ponemos palabras, sostenemos los límites e intervenimos cuando hace falta.' },
+          { titulo: 'Dejar jugar', texto: 'No escribimos de antemano lo que tiene que suceder. Cada niño y niña encuentra su manera de entrar, explorar, relacionarse, imaginar y crear.' },
+        ]}
+      />
+      <p class="font-titulo text-xl text-verde-oscuro">La estructura se repite. El juego nunca se repite.</p>
+    </div>
+  </section>
+
+  <Llamada titulo="¿No sabes qué propuesta encaja mejor?" boton="Hablar con Pedro y Marlin" href={whatsappLink('Hola, Pedro y Marlin. No sé qué propuesta encaja mejor con nosotros.')}>
+    <p>Cuéntanos la edad de tu hijo o hija, qué os apetece y cuándo podéis venir. Os ayudamos a encontrar una buena manera de empezar en Tolén. Sin compromiso.</p>
+  </Llamada>
+
+  <Banda titulo="Detrás de Tolén estamos Pedro y Marlin." class="bg-crema">
+    <p class="font-medium text-tinta">Dos recorridos diferentes y una misma manera de mirar la infancia.</p>
+    <p>Pedro acompaña la Psicomotricidad desde la Práctica Psicomotriz Aucouturier. Marlin acompaña la creación y expresión investigando las posibilidades del color, la materia y los lenguajes creativos.</p>
+    <p>En Tolén compartimos una idea sencilla: preparar bien el entorno, estar disponibles y confiar en las capacidades de cada niño y niña.</p>
+    <div class="pt-2"><Boton href={url('/psicomotricidad/#pedro')} variante="secundario">Conocernos un poquito más</Boton></div>
+  </Banda>
 </Layout>

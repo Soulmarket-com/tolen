@@ -1,0 +1,33 @@
+---
+interface Props {
+  href: string;
+  variante?: 'principal' | 'secundario' | 'claro';
+  whatsapp?: boolean;
+}
+const { href, variante = 'principal', whatsapp = false } = Astro.props;
+const externo = href.startsWith('http');
+const estilos = {
+  principal: 'bg-verde-oscuro text-crema hover:bg-tinta',
+  secundario: 'border border-verde-oscuro/30 bg-crema text-verde-oscuro hover:border-verde-oscuro',
+  claro: 'bg-crema text-verde-oscuro hover:bg-white',
+};
+---
+
+<a
+  href={href}
+  target={externo ? '_blank' : undefined}
+  rel={externo ? 'noopener' : undefined}
+  class:list={[
+    'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors',
+    estilos[variante],
+  ]}
+>
+  {
+    whatsapp && (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+    )
+  }
+  <slot />
+</a>

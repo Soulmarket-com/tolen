@@ -1,22 +1,123 @@
 ---
 import '../styles/global.css';
+import Antetitulo from '../components/Antetitulo.astro';
+import Boton from '../components/Boton.astro';
+import { url, whatsappLink, INSTAGRAM_URL, INSTAGRAM_USUARIO, DIRECCION, MAPA_URL } from '../site.config';
 
 interface Props {
   title: string;
+  description: string;
+  acento: 'inicio' | 'psicomotricidad' | 'jugar-y-crear' | 'sabados' | 'cumpleanos';
 }
 
-const { title } = Astro.props;
+const { title, description, acento } = Astro.props;
+
+const menu = [
+  { id: 'inicio', texto: 'Inicio', href: url('/') },
+  { id: 'psicomotricidad', texto: 'Psicomotricidad', href: url('/psicomotricidad/') },
+  { id: 'jugar-y-crear', texto: 'Jugar y crear', href: url('/jugar-y-crear/') },
+  { id: 'sabados', texto: 'Sábados en Tolén', href: url('/sabados/') },
+  { id: 'cumpleanos', texto: 'Cumpleaños', href: url('/cumpleanos/') },
+];
+const hola = whatsappLink('Hola, me gustaría saber más sobre Tolén.');
 ---
 
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
   </head>
-  <body>
-    <slot />
+  <body class={`acento-${acento}`}>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-crema focus:px-4 focus:py-2">Saltar al contenido</a>
+
+    <header class="sticky top-0 z-40 border-b border-base-300 bg-base-200/95 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4" aria-label="Principal">
+        <a href={url('/')} aria-label="Tolén, inicio"><img src={url('/logo.svg')} alt="Tolén" width="94" height="48" /></a>
+
+        <ul class="hidden gap-7 text-sm lg:flex">
+          {
+            menu.map((m) => (
+              <li>
+                <a href={m.href} aria-current={m.id === acento ? 'page' : undefined} class:list={['border-b-2 pb-1 hover:text-tinta', m.id === acento ? 'border-acento font-semibold text-tinta' : 'border-transparent']}>
+                  {m.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:block"><Boton href={hola} whatsapp>WhatsApp</Boton></div>
+          <details class="relative lg:hidden">
+            <summary class="grid size-12 cursor-pointer list-none place-items-center rounded-full border border-base-300" aria-label="Menú">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </summary>
+            <ul class="absolute right-0 mt-3 w-64 space-y-1 rounded-2xl border border-base-300 bg-crema p-3 text-base">
+              {
+                menu.map((m) => (
+                  <li>
+                    <a href={m.href} aria-current={m.id === acento ? 'page' : undefined} class:list={['block rounded-xl px-4 py-3', m.id === acento && 'bg-acento-suave font-semibold text-tinta']}>
+                      {m.texto}
+                    </a>
+                  </li>
+                ))
+              }
+              <li class="pt-2"><Boton href={hola} whatsapp>Escribir por WhatsApp</Boton></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <section class="bg-base-200">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[2fr_3fr] md:items-center">
+        <div class="space-y-5">
+          <Antetitulo>Estamos en Viesques</Antetitulo>
+          <h2 class="text-3xl leading-tight md:text-4xl">Un espacio cerca de casa para jugar sin prisa.</h2>
+          <p>Estamos en Viesques, Gijón. Un espacio pequeño y cuidado con una sala preparada para el movimiento y la Psicomotricidad y otro lugar para pintar, crear y experimentar con materiales.</p>
+          <address class="not-italic">
+            <p class="font-medium text-tinta">{DIRECCION}<br />Viesques · Gijón</p>
+            <p class="mt-2"><a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="underline underline-offset-4">@{INSTAGRAM_USUARIO}</a></p>
+          </address>
+          <Boton href={whatsappLink('Hola, ¿cómo puedo llegar a Tolén?')} whatsapp>Cómo llegar y contactar</Boton>
+        </div>
+        <a href={MAPA_URL} target="_blank" rel="noopener" class="group relative grid min-h-72 place-items-center overflow-hidden rounded-[2rem] rounded-tr-[6rem] bg-[#e3ede4]">
+          <span class="absolute left-0 right-0 top-1/2 h-8 -rotate-6 bg-crema" aria-hidden="true"></span>
+          <span class="absolute bottom-0 left-1/3 top-0 w-7 rotate-12 bg-crema" aria-hidden="true"></span>
+          <span class="absolute left-6 top-5 font-titulo text-2xl text-verde-oscuro">Viesques</span>
+          <span class="relative grid size-20 place-items-center rounded-full bg-acento text-crema">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          </span>
+          <span class="absolute bottom-5 right-6 rounded-full bg-crema px-4 py-2 text-sm font-semibold text-verde-oscuro group-hover:underline">Abrir en el mapa</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="bg-verde-oscuro text-crema/80">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-[2fr_1fr_1fr_auto]">
+        <div class="space-y-4">
+          <img src={url('/logo-crema.svg')} alt="Tolén" width="94" height="48" />
+          <p class="max-w-sm">Moverse, jugar y crear. Y crecer a su manera.</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-crema/60">Ven a vernos</p>
+          <p class="mt-2">{DIRECCION}<br />Viesques · Gijón</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-crema/60">Síguenos</p>
+          <p class="mt-2"><a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="hover:underline">Instagram<br />@{INSTAGRAM_USUARIO}</a></p>
+        </div>
+        <div><Boton href={hola} variante="claro" whatsapp>Abrir WhatsApp</Boton></div>
+      </div>
+      <div class="mx-auto max-w-6xl border-t border-crema/15 px-6 py-6 text-sm text-crema/60">© {new Date().getFullYear()} Tolén · Hecho con cuidado en Gijón</div>
+    </footer>
   </body>
 </html>

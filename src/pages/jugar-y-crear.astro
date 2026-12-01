@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Antetitulo from '../components/Antetitulo.astro';
+import Boton from '../components/Boton.astro';
+import Foto from '../components/Foto.astro';
+import Pasos from '../components/Pasos.astro';
+import Llamada from '../components/Llamada.astro';
+import { whatsappLink } from '../site.config';
+
+const propuestas = whatsappLink('Hola, Marlin. Me gustaría saber qué propuestas de Jugar y crear tenéis.');
+---
+
+<Layout
+  title="Jugar y crear · Pintura, barro y materiales en Gijón · Tolén"
+  description="Un espacio para pintar, tocar, mezclar, modelar, construir, probar y volver a empezar. Jugar a pintar inspirado en Arno Stern y atelier de materia en Viesques, Gijón."
+  acento="jugar-y-crear"
+>
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+    <div class="space-y-5">
+      <Antetitulo>Jugar y crear</Antetitulo>
+      <h1 class="text-5xl leading-[1.05] md:text-6xl">Crear a su manera.</h1>
+      <p class="text-lg font-medium text-tinta">Un espacio para pintar, tocar, mezclar, modelar, construir, probar y volver a empezar.</p>
+      <p>En Tolén ofrecemos materiales, tiempo y un entorno cuidado para que niños y niñas puedan explorar sin tener que llegar todos al mismo resultado.</p>
+      <p>Aquí importa lo que sucede mientras crean: la curiosidad, las decisiones, los descubrimientos y el placer de hacer algo propio.</p>
+      <Boton href="#pintar">Conocer las propuestas</Boton>
+    </div>
+    <div class="relative">
+      <Foto nombre="jyc-portada" alt="Una niña pinta sobre un papel grande en la pared" class="aspect-[400/540] w-4/5 rounded-[2rem] rounded-tr-[6rem]" />
+      <Foto nombre="jyc-portada-detalle" alt="Manos con materiales naturales" class="absolute -bottom-6 right-0 aspect-[210/220] w-2/5 rounded-2xl border-4 border-crema" />
+    </div>
+  </section>
+
+  <section id="pintar" class="bg-base-200">
+    <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[2fr_3fr] md:items-center">
+      <Foto nombre="jyc-pintar" alt="Mesa-paleta con colores y niños pintando en la pared" class="aspect-[470/560] w-full rounded-[2rem] rounded-tr-[6rem]" />
+      <div class="space-y-4">
+        <Antetitulo>Jugar a pintar · inspirado en Arno Stern</Antetitulo>
+        <h2 class="text-4xl leading-tight">Pintar por el placer de pintar.</h2>
+        <p class="font-medium text-tinta">Una mesa-paleta llena de colores. Un pincel. Una hoja esperando. Y tiempo.</p>
+        <p>En el juego de pintar cada participante pinta lo que quiere y a su manera. No proponemos un modelo que copiar ni buscamos enseñar una técnica o conseguir un dibujo bonito.</p>
+        <p>El adulto prepara y cuida el espacio, los materiales y unas reglas sencillas que permiten que todos puedan pintar con libertad, el grupo acompaña y el juego aparece.</p>
+        <p>No hace falta saber pintar. Hay tiempo para descubrir qué aparece cuando simplemente podemos pintar.</p>
+        <p>La propuesta se inspira en el trabajo de Arno Stern y en su defensa de un espacio protegido para la expresión, alejado de la comparación y de la valoración del resultado.</p>
+        <dl class="grid gap-6 border-t border-base-300 pt-6 sm:grid-cols-3">
+          <div><dt class="font-titulo text-lg text-tinta">Sin modelo</dt><dd class="mt-1 text-sm">Cada persona encuentra qué quiere pintar y cómo hacerlo.</dd></div>
+          <div><dt class="font-titulo text-lg text-tinta">Sin comparaciones</dt><dd class="mt-1 text-sm">Cada trazo pertenece a quien lo hace. No necesitamos juzgar el resultado: lo realmente importante es el proceso.</dd></div>
+          <div><dt class="font-titulo text-lg text-tinta">Con tiempo</dt><dd class="mt-1 text-sm">Volver semana tras semana permite continuar, probar, cambiar y descubrir nuevos caminos.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-3xl space-y-4">
+        <Antetitulo>Materia · investigación · atelier</Antetitulo>
+        <h2 class="text-4xl leading-tight">Pensar con las manos. Descubrir con la materia.</h2>
+        <p class="text-lg">Barro, madera, cartón, telas, cajas, papeles, elementos naturales, piezas encontradas…</p>
+        <p>Materiales que se pueden tocar, unir, separar, apilar, transformar y volver a mirar de otra manera.</p>
+      </div>
+      <Boton href={propuestas} whatsapp>Consultar propuestas</Boton>
+    </div>
+    <div class="mt-12 grid gap-4 md:grid-cols-[2fr_1fr]">
+      <Foto nombre="jyc-materia-1" alt="Manos de un niño modelando barro" class="aspect-[3/2] w-full rounded-2xl md:row-span-2 md:aspect-auto md:h-full" />
+      <Foto nombre="jyc-materia-2" alt="Construcción con piezas de madera y materiales encontrados" class="aspect-[3/2] w-full rounded-2xl" />
+      <Foto nombre="jyc-materia-3" alt="Caja con materiales naturales clasificados" class="aspect-[3/2] w-full rounded-2xl" />
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-[1fr_2fr]">
+      <p class="font-titulo text-2xl leading-snug text-verde-oscuro">No sabemos de antemano cómo va a terminar. Y ahí empieza lo interesante.</p>
+      <div class="space-y-4">
+        <p>Cada encuentro comienza con una invitación y unos materiales preparados, no con un resultado que todos tengan que conseguir.</p>
+        <p>A partir de ahí pueden probar, deshacer, mezclar, insistir, cambiar de idea o empezar de nuevo.</p>
+        <p>Marlin acompaña el proceso, conversa cuando aparece la conversación, acerca un material cuando puede abrir una posibilidad y deja también espacio para que cada participante encuentre su propia manera de hacer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-acento text-sobre-acento">
+    <div class="mx-auto max-w-6xl px-6 py-16">
+      <blockquote class="text-4xl !text-sobre-acento">“Crear también es jugar.”</blockquote>
+      <p class="mt-3 text-lg">Tocar, probar, equivocarse, deshacer, imaginar, transformar y volver a empezar.</p>
+    </div>
+  </section>
+
+  <section class="bg-[#e3ede4]">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <h2 class="max-w-3xl text-4xl leading-tight">Un entorno preparado para que aparezca lo propio.</h2>
+      <div class="mt-10">
+        <Pasos
+          estilo="columnas"
+          pasos={[
+            { titulo: 'Materiales abiertos', texto: 'Materiales reales y diversos que se pueden explorar, combinar y transformar de muchas maneras.' },
+            { titulo: 'Tiempo sin prisa', texto: 'No aceleramos el proceso para terminar algo. Hay tiempo para probar, insistir, cambiar y volver.' },
+            { titulo: 'Adultos disponibles', texto: 'Acompañamos sin anticipar constantemente qué hacer. Observamos, escuchamos, conversamos y ayudamos cuando hace falta.' },
+            { titulo: 'Un espacio compartido', texto: 'Cada persona crea a su manera y, al mismo tiempo, aprende a compartir materiales, espacio y tiempo con los demás.' },
+          ]}
+        />
+      </div>
+      <p class="mt-10 font-titulo text-xl text-verde-oscuro">No se trata simplemente de dejar hacer. Preparamos, acompañamos y confiamos.</p>
+    </div>
+  </section>
+
+  <section id="marlin" class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[3fr_2fr] md:py-28">
+    <div class="space-y-4">
+      <Antetitulo>Quien acompaña</Antetitulo>
+      <h2 class="text-5xl">Marlin</h2>
+      <p class="text-xs uppercase tracking-[0.14em] text-acento">Pedagoga · Maestra de Educación Infantil · Atelierista</p>
+      <p>Soy Marlin, desde hace años me interesa especialmente cómo los niños y las niñas conocen el mundo cuando pueden tocarlo, transformarlo y expresarse a través de diferentes materiales.</p>
+      <p>La pintura, el barro, el color, las cajas, los papeles o los elementos naturales pueden convertirse en lenguajes cuando ofrecemos tiempo, buenos materiales y un adulto dispuesto a acompañar sin decidir constantemente por ellos.</p>
+      <p>También sigo aprendiendo y explorando mi propia relación con la pintura y los procesos creativos. Esa experiencia forma parte de la manera en la que preparo y acompaño las propuestas de Tolén.</p>
+      <p>Cuando preparo el espacio intento dejar algo abierto: una posibilidad, una pregunta, algo que invite a acercarse y descubrir qué podría pasar.</p>
+    </div>
+    <Foto nombre="marlin" alt="Retrato de Marlin, atelierista de Tolén" class="aspect-[500/600] w-full rounded-[2rem] rounded-tr-[6rem]" />
+  </section>
+
+  <Llamada titulo="¿Os apetece venir a crear a vuestra manera?" boton="Hablar con Marlin y Pedro" href={propuestas} oscura>
+    <p>Hay grupos estables y experiencias puntuales para diferentes edades. Cuéntanos la edad de tu hijo o hija y os ayudamos a encontrar una propuesta por la que empezar.</p>
+  </Llamada>
+</Layout>

@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Antetitulo from '../components/Antetitulo.astro';
+import Boton from '../components/Boton.astro';
+import Foto from '../components/Foto.astro';
+import Banda from '../components/Banda.astro';
+import Pasos from '../components/Pasos.astro';
+import Llamada from '../components/Llamada.astro';
+import { whatsappLink, INSTAGRAM_URL, INSTAGRAM_USUARIO } from '../site.config';
+
+const fecha = whatsappLink('Hola, quiero consultar una fecha para un cumpleaños en Tolén.');
+const opciones = [
+  {
+    nombre: 'JUGAR',
+    datos: '2 horas · Hasta 10 niños/as',
+    precio: '100 €',
+    lema: 'Dos horas para jugar y celebrar.',
+    texto: [
+      'Preparamos la sala de Psicomotricidad para el grupo con módulos blandos, colchonetas, telas y otros materiales.',
+      'A partir de ahí pueden construir, destruir, saltar, esconderse, inventar historias y transformar juntos el espacio.',
+      'Después llega el momento de la merienda, la tarta y las velas.',
+    ],
+    incluye: ['Merienda', 'Espacio en exclusiva', 'Sala preparada para el grupo', 'Acompañamiento durante toda la celebración'],
+    extra: 'Más de 10 niños/as: +10 € por niño/a.',
+    destacada: false,
+  },
+  {
+    nombre: 'JUGAR + CREAR',
+    datos: '3 horas · Hasta 10 niños/as',
+    precio: '160 €',
+    lema: 'Jugar, crear y celebrar.',
+    texto: [
+      'Además del tiempo de juego en la sala, preparamos una experiencia creadora especialmente para el grupo.',
+      'Puede aparecer el barro, la pintura, la construcción u otros materiales, dependiendo de la edad y de la propuesta que acordemos con la familia.',
+      'Una hora más para ampliar la celebración sin llenarla de actividades: más tiempo y otra manera de encontrarse y crear juntos.',
+    ],
+    incluye: ['Todo lo incluido en JUGAR', 'Experiencia creadora con materiales', 'Una hora adicional', 'Photocall cuidado para el recuerdo'],
+    extra: 'Más de 10 niños/as: consúltanos y vemos juntos cómo organizar el grupo.',
+    destacada: true,
+  },
+];
+const preguntas = [
+  ['¿Podemos traer tarta?', 'Sí. Podemos coordinarnos con vosotros para la tarta y para cualquier detalle especial de la merienda.'],
+  ['¿Qué ocurre si hay alergias?', 'Contádnoslo antes de la celebración para que podamos valorar juntos las adaptaciones necesarias.'],
+  ['¿Podemos ser más de 10?', 'Sí, podemos estudiar grupos más grandes. Escríbenos antes de reservar para valorar cómo organizarlo bien.'],
+  ['¿Las familias se quedan?', 'Lo hablamos según la edad de los niños y las necesidades del grupo. Buscamos que la celebración sea cómoda para ellos y también para vosotros.'],
+  ['¿Qué tienen que traer los niños?', 'Ropa cómoda y ganas de jugar. Nosotros preparamos el espacio, los materiales y la merienda.'],
+  ['¿Podemos conocer Tolén antes?', 'Sí. Si antes de decidir necesitáis conocer el espacio, escribidnos y buscamos un momento para enseñároslo.'],
+];
+---
+
+<Layout
+  title="Cumpleaños en Gijón para celebrar jugando · Tolén"
+  description="Cumpleaños en Viesques, Gijón: espacio en exclusiva, sala preparada para jugar, experiencia creadora opcional y merienda incluida. Desde 100 €."
+  acento="cumpleanos"
+>
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+    <div class="space-y-5">
+      <Antetitulo>Cumpleaños en Tolén</Antetitulo>
+      <h1 class="text-5xl leading-[1.05] md:text-6xl">Un cumpleaños para celebrar jugando.</h1>
+      <p class="text-lg">Un espacio preparado para que el grupo pueda moverse, construir, imaginar, crear, encontrarse y celebrar.</p>
+      <p class="text-lg">Nosotros cuidamos el espacio, los materiales y los tiempos. Ellos ponen el juego.</p>
+      <Boton href={fecha} whatsapp>Consultar fecha por WhatsApp</Boton>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {['Merienda incluida', 'Espacio en exclusiva', 'Acompañamiento durante la celebración'].map((v) => <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-acento" aria-hidden="true"></span>{v}</li>)}
+      </ul>
+    </div>
+    <Foto nombre="cumple-portada" alt="Niños y niñas construyen una torre con módulos blandos en una fiesta" class="aspect-[610/600] w-full rounded-[2rem] rounded-br-[8rem]" />
+  </section>
+
+  <section class="bg-base-200">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <div class="max-w-3xl space-y-4">
+        <Antetitulo>Dos maneras de celebrar</Antetitulo>
+        <h2 class="text-4xl leading-tight">Elige cuánto queréis abrir la experiencia.</h2>
+        <p>En las dos opciones Tolén queda reservado para vuestro grupo. Preparamos la sala, acompañamos el juego y dejamos también tiempo para la merienda, las velas y la celebración.</p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {
+          opciones.map((o) => (
+            <article class:list={['flex flex-col gap-5 rounded-2xl p-8', o.destacada ? 'bg-acento text-crema' : 'border border-base-300 bg-crema']}>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class:list={['text-3xl', o.destacada && '!text-crema']}>{o.nombre}</h3>
+                  <p class="mt-1 text-xs uppercase tracking-[0.14em]">{o.datos}</p>
+                </div>
+                {o.destacada && <span class="rounded-full bg-mostaza px-3 py-1 text-xs font-semibold text-tinta">Más completo</span>}
+              </div>
+              <p class="flex items-baseline gap-2"><span class="text-sm">desde</span><span class:list={['font-titulo text-5xl', o.destacada ? 'text-crema' : 'text-verde-oscuro']}>{o.precio}</span></p>
+              <p class:list={['font-medium', o.destacada ? 'text-crema' : 'text-tinta']}>{o.lema}</p>
+              {o.texto.map((t) => <p class="text-sm">{t}</p>)}
+              <div class:list={['border-t pt-5', o.destacada ? 'border-crema/25' : 'border-base-300']}>
+                <p class="text-xs uppercase tracking-[0.14em]">Incluye</p>
+                <ul class="mt-3 space-y-2 text-sm">
+                  {o.incluye.map((i) => <li class="flex gap-3"><span aria-hidden="true">✓</span>{i}</li>)}
+                </ul>
+                <p class="mt-4 text-sm font-medium">{o.extra}</p>
+              </div>
+              <div class="mt-auto pt-2"><Boton href={whatsappLink(`Hola, quiero consultar una fecha para un cumpleaños ${o.nombre} en Tolén.`)} variante={o.destacada ? 'claro' : 'principal'} whatsapp>Consultar fecha</Boton></div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[2fr_3fr] md:py-28">
+    <Foto nombre="cumple-celebracion" alt="Mesa de merienda con tarta y fruta en un cumpleaños" class="aspect-[470/580] w-full rounded-[2rem] rounded-bl-[8rem]" />
+    <div class="space-y-5">
+      <Antetitulo>Una celebración con su propio ritmo</Antetitulo>
+      <h2 class="text-4xl leading-tight">Nosotros preparamos el marco. Ellos hacen la celebración.</h2>
+      <Pasos
+        pasos={[
+          { titulo: 'Llegar', texto: 'Recibimos al grupo y dejamos un pequeño tiempo para llegar, encontrarse y descubrir el espacio.' },
+          { titulo: 'Jugar', texto: 'La sala está preparada para moverse, construir, saltar, esconderse, imaginar y hacer aparecer juntos sus propios juegos.' },
+          { titulo: 'Crear', texto: 'Si habéis elegido JUGAR + CREAR, abrimos una experiencia con pintura, barro, construcción u otros materiales preparados para el grupo.' },
+          { titulo: 'Celebrar', texto: 'Nos reunimos alrededor de la mesa para compartir la merienda, la tarta, las velas y ese momento especial de celebrar a quien cumple años.' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-3xl space-y-4">
+        <Antetitulo>El espacio se transforma</Antetitulo>
+        <h2 class="text-4xl leading-tight">Cada cumpleaños se parece a su grupo.</h2>
+        <p>No organizamos una sucesión de pruebas ni un espectáculo que todos tengan que seguir.</p>
+        <p>Preparamos un entorno rico para jugar y acompañamos lo que va sucediendo. Por eso dos cumpleaños en Tolén nunca son exactamente iguales.</p>
+        <p>Una torre enorme. Una casa que acaba ocupando media sala. Una historia que empieza entre tres y termina involucrando a todo el grupo. Manos llenas de barro. Una pintura compartida. Una mesa alrededor de la que cantar.</p>
+        <p class="font-medium text-tinta">El espacio es el mismo. La celebración la construye cada grupo.</p>
+      </div>
+      <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="shrink-0 text-sm font-semibold text-tinta underline underline-offset-4">Más escenas en @{INSTAGRAM_USUARIO}</a>
+    </div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      <Foto nombre="cumple-galeria-1" alt="Torre de bloques construida por el grupo" class="aspect-square w-full rounded-2xl" />
+      <Foto nombre="cumple-galeria-2" alt="Pintura compartida sobre papel en el suelo" class="aspect-square w-full rounded-2xl" />
+      <Foto nombre="cumple-galeria-3" alt="Rincón de photocall decorado con telas" class="aspect-square w-full rounded-2xl" />
+    </div>
+  </section>
+
+  <Banda titulo="También cuidamos el momento de sentarnos juntos.">
+    <p class="text-xs uppercase tracking-[0.14em]">La merienda</p>
+    <p>La merienda habitual de Tolén incluye una selección sencilla de fuet, queso, frutas, zumo de naranja, agua y bizcocho.</p>
+    <p>Podemos adaptarla cuando existen alergias o necesidades alimentarias y hablar con la familia si queréis traer una tarta especial o preparar alguna otra opción.</p>
+  </Banda>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1fr_2fr] md:py-28">
+    <div class="space-y-5">
+      <Antetitulo>Antes de reservar</Antetitulo>
+      <h2 class="text-4xl leading-tight">Lo esencial, claro desde el principio.</h2>
+      <Boton href={fecha} whatsapp>Consultar fecha por WhatsApp</Boton>
+    </div>
+    <dl class="divide-y divide-base-300">
+      {
+        preguntas.map(([p, r]) => (
+          <div class="grid gap-2 py-5 sm:grid-cols-[1fr_2fr] sm:gap-8">
+            <dt class="font-titulo text-lg text-tinta">{p}</dt>
+            <dd>{r}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <Llamada titulo="¿Tenéis una fecha en mente?" boton="Consultar fecha por WhatsApp" href={fecha} oscura>
+    <p>Cuéntanos qué día estáis pensando, cuántos años cumple, aproximadamente cuántos niños vendrían y qué opción os interesa.</p>
+    <p>Te confirmamos disponibilidad y vemos juntos los siguientes pasos.</p>
+  </Llamada>
+</Layout>

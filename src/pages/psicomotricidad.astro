@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Antetitulo from '../components/Antetitulo.astro';
+import Boton from '../components/Boton.astro';
+import Foto from '../components/Foto.astro';
+import Banda from '../components/Banda.astro';
+import Pasos from '../components/Pasos.astro';
+import Llamada from '../components/Llamada.astro';
+import { whatsappLink } from '../site.config';
+
+const grupos = whatsappLink('Hola, Pedro. Me gustaría saber cómo son los grupos de Psicomotricidad.');
+---
+
+<Layout
+  title="Psicomotricidad en Gijón · Tolén"
+  description="Grupos estables de Práctica Psicomotriz Aucouturier en Viesques, Gijón, para acompañar a los niños y las niñas a través del cuerpo, el movimiento y el juego."
+  acento="psicomotricidad"
+>
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <div class="grid gap-8 md:grid-cols-[3fr_2fr] md:items-end">
+      <div class="space-y-5">
+        <Antetitulo>Psicomotricidad en Tolén</Antetitulo>
+        <h1 class="text-5xl leading-[1.05] md:text-6xl">Un lugar para jugar, moverse e imaginar.</h1>
+      </div>
+      <div class="space-y-5">
+        <p>Grupos estables de Práctica Psicomotriz Aucouturier para acompañar a los niños y las niñas a través del cuerpo, el movimiento y el juego. Una sala preparada, tiempo para jugar y un psicomotricista disponible que observa, escucha y acompaña.</p>
+        <Boton href="#grupos">Conocer los grupos</Boton>
+      </div>
+    </div>
+    <div class="relative mt-12">
+      <Foto nombre="psico-portada" alt="Niños y niñas juegan en la sala de Psicomotricidad con módulos blandos" class="aspect-[1296/600] w-full rounded-[2rem] rounded-tr-[8rem]" />
+      <ul class="flex flex-wrap gap-2 text-sm md:absolute md:bottom-6 md:left-6 max-md:mt-4">
+        {['Una sesión semanal', 'Grupos pequeños', 'Acompañamiento cercano'].map((v) => <li class="rounded-full bg-crema px-4 py-2">{v}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-base-200">
+    <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[3fr_2fr] md:items-center">
+      <div class="space-y-5">
+        <Antetitulo>Práctica Psicomotriz Aucouturier</Antetitulo>
+        <h2 class="text-4xl leading-tight">Todo empieza por el cuerpo y el juego.</h2>
+        <p>Durante la infancia, muchas cosas se viven antes de poder explicarlas con palabras: los niños y las niñas corren, saltan, construyen, destruyen, se esconden, aparecen, persiguen, son perseguidos, inventan personajes y transforman una torre en una casa, un barco o un refugio.</p>
+        <p>En Tolén preparamos un espacio seguro para que ese juego pueda aparecer y evolucionar.</p>
+        <p>La Práctica Psicomotriz Aucouturier parte del cuerpo, del movimiento y del juego espontáneo y acompaña progresivamente al niño hacia otras formas de expresión, representación y pensamiento.</p>
+      </div>
+      <blockquote class="rounded-[2rem] rounded-tr-[5rem] bg-acento-suave p-10 text-2xl leading-snug text-verde-oscuro">
+        “Primero se vive con el cuerpo. Después pueden aparecer la historia, el dibujo, la construcción y la palabra.”
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <div class="max-w-3xl space-y-4">
+      <Antetitulo>Dentro de la sala</Antetitulo>
+      <h2 class="text-4xl leading-tight">Una estructura que se repite. Un juego que nunca es igual.</h2>
+      <p class="text-lg">Cada sesión mantiene una estructura reconocible. Saber cómo empieza, qué espacios existen y cómo termina da seguridad. Dentro de ese marco, el juego pertenece a los niños.</p>
+    </div>
+    <div class="mt-12">
+      <Pasos
+        estilo="columnas"
+        pasos={[
+          { titulo: 'Encontrarnos', texto: 'Llegamos, nos reconocemos como grupo y recordamos unas pocas reglas para poder jugar y cuidarnos.' },
+          { titulo: 'Moverse y jugar', texto: 'Correr, saltar, trepar, rodar, empujar, construir, destruir, esconderse… El cuerpo entra en acción y la sala empieza a transformarse.' },
+          { titulo: 'Imaginar y encontrarse', texto: 'Una casa, un lobo, una familia, un refugio, un superhéroe… El juego se llena de personajes, relaciones e historias.' },
+          { titulo: 'Parar y representar', texto: 'Bajamos poco a poco la intensidad. Un cuento y después el dibujo, la construcción u otros materiales nos permiten cerrar la sesión de otra manera.' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="bg-base-200">
+    <div class="mx-auto max-w-4xl px-6 py-20 text-center">
+      <blockquote class="text-3xl leading-snug text-tinta md:text-4xl">“Los adultos ponemos la estructura. Los niños ponen el juego.”</blockquote>
+      <p class="mx-auto mt-6 max-w-2xl">En la sala hay tiempos, espacios, materiales y límites. Lo que no hay es una historia escrita de antemano sobre cómo tiene que jugar cada niño.</p>
+      <p class="mt-4 text-xs uppercase tracking-[0.14em]">La mirada de Tolén</p>
+    </div>
+  </section>
+
+  <section id="grupos" class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+    <div class="space-y-5">
+      <Antetitulo>Grupos estables</Antetitulo>
+      <h2 class="text-4xl leading-tight">La confianza se construye encuentro a encuentro.</h2>
+      <p>La Psicomotricidad no es para nosotros una sucesión de actividades diferentes. Es un espacio al que volver.</p>
+      <p>Encontrarse cada semana con la misma sala, el mismo grupo y un adulto que va conociendo su manera de jugar permite construir poco a poco una relación de confianza.</p>
+      <p>Por eso trabajamos con grupos pequeños y estables durante el curso.</p>
+      <ul class="space-y-2">
+        {
+          ['Una sesión semanal', 'Grupos pequeños organizados por edades', 'El mismo psicomotricista y el mismo grupo', 'Comunicación cercana con las familias', 'Tiempo para cada proceso, sin perseguir resultados'].map((v) => (
+            <li class="flex gap-3"><span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-acento-suave text-xs text-verde-oscuro" aria-hidden="true">✓</span>{v}</li>
+          ))
+        }
+      </ul>
+      <h3 class="pt-4 text-xl">Cada niño y niña entran en el juego a su manera.</h3>
+      <p>Algunos necesitan lanzarse enseguida; otros primero miran. Algunos construyen, otros corren, se esconden, inventan personajes o buscan al adulto. No esperamos que todos hagan lo mismo ni al mismo tiempo.</p>
+      <Boton href={grupos} whatsapp>Ver grupos y horarios</Boton>
+    </div>
+    <div class="relative">
+      <Foto nombre="psico-grupos" alt="Manos que construyen con módulos de foam" class="aspect-[540/440] w-full rounded-[2rem] rounded-tr-[6rem]" />
+      <Foto nombre="psico-grupos-detalle" alt="Detalle del juego en la sala" class="-mt-20 ml-auto aspect-[330/250] w-1/2 rounded-2xl border-4 border-crema" />
+    </div>
+  </section>
+
+  <Banda titulo="Estar cerca sin ocupar todo el espacio.">
+    <p>El psicomotricista prepara la sala, observa, escucha y acompaña. Está disponible para entrar en relación, poner palabras, sostener los límites y ayudar cuando es necesario.</p>
+    <p class="font-medium text-tinta">No dirige constantemente el juego, pero tampoco desaparece.</p>
+    <p>El adulto se hace responsable del marco para que el niño y la niña puedan ocuparse de algo mucho más importante: jugar.</p>
+  </Banda>
+
+  <section id="pedro" class="bg-base-200">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[2fr_3fr]">
+      <Foto nombre="pedro" alt="Retrato de Pedro, psicomotricista de Tolén" class="aspect-[470/570] w-full rounded-[2rem] rounded-tr-[6rem]" />
+      <div class="space-y-4">
+        <Antetitulo>Quien acompaña</Antetitulo>
+        <h2 class="text-5xl">Pedro</h2>
+        <p class="text-xs uppercase tracking-[0.14em] text-acento">Psicomotricista · Acompañante del juego</p>
+        <p>Soy Pedro. Desde hace años acompaño a niños y niñas a través de la Psicomotricidad, tanto en Tolén como en colegios y otros proyectos educativos.</p>
+        <p>Me formé durante cuatro años en Práctica Psicomotriz Aucouturier, en sus vertientes educativa y terapéutica, y llevo cerca de diez años trabajando con grupos de Infantil y Primaria.</p>
+        <p>Antes y durante ese recorrido he trabajado también en educación, coordinación de equipos y proyectos educativos. Todo ello ha ido construyendo mi manera de estar en la sala.</p>
+        <p>En Psicomotricidad intento hacer algo aparentemente sencillo: preparar bien el espacio, mirar, escuchar y estar disponible para encontrarme con cada niño o niña allí donde está.</p>
+        <p>Sigo sorprendiéndome de todo lo que la infancia puede contar cuando tiene tiempo, espacio y alguien dispuesto a mirar su juego.</p>
+      </div>
+    </div>
+  </section>
+
+  <Llamada titulo="¿Quieres saber si la Psicomotricidad puede encajar ahora con vuestro hijo o hija?" boton="Hablar con Pedro por WhatsApp" href={grupos} oscura>
+    <p>Cuéntame su edad y cualquier cosa que creas que debería saber. Te cuento cómo son los grupos, qué horarios tenemos y podemos valorar juntos una buena manera de empezar.</p>
+  </Llamada>
+</Layout>

@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Antetitulo from '../components/Antetitulo.astro';
+import Boton from '../components/Boton.astro';
+import Foto from '../components/Foto.astro';
+import Banda from '../components/Banda.astro';
+import Pasos from '../components/Pasos.astro';
+import Llamada from '../components/Llamada.astro';
+import { whatsappLink, INSTAGRAM_URL, INSTAGRAM_USUARIO } from '../site.config';
+
+// Fichas fijas: las fechas se publican en Instagram, no en la web.
+const experiencias = [
+  { titulo: 'Mundos de cajas', foto: 'sabados-mundos-de-cajas', texto: 'Cajas grandes y pequeñas, telas, pinzas y piezas para construir, entrar, esconderse, transformar el espacio e imaginar juntos.' },
+  { titulo: 'Manos al barro', foto: 'sabados-manos-al-barro', texto: 'Barro, agua, herramientas y elementos naturales. Una invitación para tocar, apretar, unir, transformar y descubrir todo lo que puede hacer la materia.' },
+  { titulo: 'Psico en familia', foto: 'sabados-psico-en-familia', texto: 'Una sala preparada para moverse, trepar, esconderse, construir, destruir y jugar juntos. Los adultos acompañan también desde dentro.' },
+  { titulo: 'Luz y sombras', foto: 'sabados-luz-y-sombras', texto: 'Oscuridad, transparencias, proyecciones, color y pequeños escenarios para investigar qué aparece cuando jugamos con la luz.' },
+  { titulo: 'Mundos de estación', foto: 'sabados-mundos-de-estacion', texto: 'Hojas, ramas, frutos, tierra, barro, flores, agua, arena y otros materiales de temporada para tocar, combinar, construir e imaginar.' },
+];
+---
+
+<Layout
+  title="Sábados en Tolén · Experiencias para familias en Gijón"
+  description="Cada sábado puede pasar algo diferente: psicomotricidad, barro, cajas, luz, pintura y naturaleza. Pequeñas experiencias para jugar, crear y descubrir juntos en Viesques, Gijón."
+  acento="sabados"
+>
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
+    <div class="space-y-5">
+      <Antetitulo>Sábados en Tolén</Antetitulo>
+      <h1 class="text-5xl leading-[1.05] md:text-6xl">Cada sábado puede pasar algo diferente.</h1>
+      <p class="text-lg font-medium text-tinta">Psicomotricidad, barro, cajas, luz, pintura, construcciones, naturaleza…</p>
+      <p>Los sábados abrimos Tolén a pequeñas experiencias para jugar, crear, investigar y descubrir juntos.</p>
+      <p>Algunas se viven en familia. En otras, según la edad y la propuesta, los niños pueden participar de manera más autónoma.</p>
+      <p>Lo importante no es hacer muchas cosas. Es encontrar un espacio cuidado, materiales que invitan a explorar y tiempo suficiente para que algo pueda suceder.</p>
+      <Boton href={INSTAGRAM_URL}>Ver próximos sábados</Boton>
+      <p class="text-sm">Grupos pequeños · Reserva previa · Una experiencia diferente cada sábado</p>
+    </div>
+    <Foto nombre="sabados-portada" alt="Familias construyendo una guarida con telas y cajas" class="aspect-[674/570] w-full rounded-[2rem] rounded-br-[8rem]" />
+  </section>
+
+  <section class="bg-base-200">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <div class="max-w-3xl space-y-4">
+        <Antetitulo>Experiencias Tolén</Antetitulo>
+        <h2 class="text-4xl leading-tight">Elige vuestra próxima experiencia.</h2>
+        <p>Publicamos el calendario con antelación para que podáis descubrir qué está pasando en Tolén y elegir aquello que más os apetezca.</p>
+        <p>Cada propuesta indica la edad orientativa, el horario y si está pensada para participar en familia o de manera autónoma.</p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          experiencias.map((e) => (
+            <article class="overflow-hidden rounded-2xl border border-base-300 bg-crema">
+              <Foto nombre={e.foto} alt={e.titulo} class="aspect-[417/290] w-full" />
+              <div class="space-y-2 p-6">
+                <h3 class="text-2xl">{e.titulo}</h3>
+                <p class="text-sm">{e.texto}</p>
+              </div>
+            </article>
+          ))
+        }
+        <article class="flex flex-col gap-4 rounded-2xl bg-acento-suave p-7">
+          <h3 class="text-2xl">¿Quieres enterarte de las próximas?</h3>
+          <p class="text-sm">Publicamos el calendario de Sábados Tolén con antelación. Puedes verlo en Instagram o escribirnos por WhatsApp.</p>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="font-semibold text-tinta underline underline-offset-4">Ver fechas en Instagram · @{INSTAGRAM_USUARIO}</a>
+          <div class="mt-auto"><Boton href={whatsappLink('Hola, quiero recibir el calendario de Sábados en Tolén.')} whatsapp>Quiero recibir el calendario</Boton></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[3fr_2fr] md:py-28">
+    <div class="space-y-5">
+      <Antetitulo>Sábados Tolén</Antetitulo>
+      <h2 class="text-4xl leading-tight">Preparamos la experiencia. Dejamos espacio para que ocurra.</h2>
+      <p>Cada sábado parte de una propuesta: unos materiales, una disposición del espacio, una posibilidad.</p>
+      <p>Pero no necesitamos saber de antemano exactamente qué va a hacer cada niño o niña con ella.</p>
+      <p>Puede acercarse enseguida o mirar primero. Puede quedarse mucho tiempo con un material, cambiar, volver, observar lo que hacen otros o descubrir algo que nosotros no habíamos imaginado.</p>
+      <p>Ahí está una parte importante de Sábados Tolén: <strong class="text-tinta">preparamos mucho para no tener que dirigirlo todo.</strong></p>
+      <Pasos
+        pasos={[
+          { titulo: 'Propuestas cuidadas', texto: 'Cada experiencia está pensada y preparada con intención: espacio, materiales, tiempos y acompañamiento.' },
+          { titulo: 'Grupos pequeños', texto: 'Limitamos las plazas para conservar un ambiente tranquilo y poder estar disponibles.' },
+          { titulo: 'Cada experiencia tiene su edad', texto: 'No todas las propuestas son iguales. Indicamos una edad orientativa y la forma de participación más adecuada para cada una.' },
+          { titulo: 'Venir en familia… o no', texto: 'Hay experiencias compartidas con madres y padres y otras, en las que los niños pueden participar de manera autónoma. Te lo contamos siempre antes de reservar.' },
+        ]}
+      />
+    </div>
+    <Foto nombre="sabados-preparamos" alt="Una madre y su hija juegan entre cajas de cartón" class="aspect-[520/620] w-full self-start rounded-[2rem] rounded-tr-[8rem]" />
+  </section>
+
+  <Banda titulo="Cambian los materiales. La manera de acompañar permanece.">
+    <p>Un sábado podemos llenar Tolén de cajas y al siguiente encontrarnos alrededor del barro. Puede haber movimiento, pintura, oscuridad, naturaleza o construcciones.</p>
+    <p>Lo que se mantiene es nuestra manera de preparar la experiencia: un entorno cuidado, materiales abiertos, tiempo sin prisa, límites claros y adultos disponibles.</p>
+    <p>No buscamos que todos hagan lo mismo ni llevarse a casa el mismo resultado.</p>
+    <p>Nos interesa lo que cada niño y niña puede descubrir cuando encuentra algo que despierta sus ganas de jugar, tocar, moverse, construir o crear.</p>
+  </Banda>
+
+  <Banda titulo="Algunas experiencias se quedan con nosotros." class="bg-crema">
+    <p>Hay propuestas que funcionan especialmente bien y que vuelven a aparecer en distintos momentos del año.</p>
+    <p>Mundos de cajas, Manos al barro, Psico en familia… van formando poco a poco una colección de Experiencias Tolén que seguimos preparando, observando y haciendo crecer.</p>
+  </Banda>
+
+  <Llamada titulo="¿Te guardamos una plaza?" boton="Reservar por WhatsApp" href={whatsappLink('Hola, me gustaría reservar plaza para un Sábado en Tolén. Experiencia: … Nombre y edad: …')} oscura>
+    <p>Dinos qué experiencia os apetece, el nombre y la edad del niño o niña y te confirmamos disponibilidad por WhatsApp.</p>
+    <p>Si tienes dudas sobre la edad o sobre si una propuesta es adecuada para vosotros, pregúntanos con toda tranquilidad.</p>
+  </Llamada>
+</Layout>
