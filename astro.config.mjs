@@ -8,6 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://soulmarket-com.github.io',
   base: '/tolen',
+  // CSS dentro del HTML: quita la petición que bloquea el renderizado (mejor LCP en móvil)
+  build: { inlineStylesheets: 'always' },
   vite: {
     plugins: [tailwindcss()],
   },
